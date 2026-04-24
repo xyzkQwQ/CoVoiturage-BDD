@@ -3,7 +3,7 @@
 services:
   postgres:
     # Nom du conteneur qui sera créé
-    container_name: cogip-db
+    container_name: covoiturage-bdd
     # Indication du dossier contenant le Dockerfile permettant de créer une image sur-mesure
     build:
       context: ./config
@@ -14,15 +14,15 @@ services:
       # Mot de passe du super admin, super sensible.
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       # Nom d'une base de données créée au lancement du conteneur
-      - POSTGRES_DB=cogip
+      - POSTGRES_DB=covoiturage
     command: [ "postgres", "-c", "config_file=/etc/postgresql.conf"]
     # Redirection de port "local:conteneur"
     ports:
-      - "5433:5432"
+      - "5436:5432"
     # Le "docker engine" tente systématiquement de redémarrer le conteneur
     # de plus, le conteneur est démarrer automatiquement au lancement du "doker engine"
     restart: always
     # Création du volume permettant d'ajouter le script de création de la base de données au conteneur Docker
     volumes:
-      - ./dump/cogip-supply.sql:/docker-entrypoint-initdb.d/cogip-supply.sql
+      - ./dump/CoVoiturage.sql:/docker-entrypoint-initdb.d/CoVoiturage.sql
       - ./config/postgresql.conf:/etc/postgresql.conf
